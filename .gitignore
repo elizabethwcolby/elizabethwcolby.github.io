@@ -1,0 +1,13 @@
+# Installed packages (npm install recreates them)
+node_modules/
+
+# The built site and Astro's generated files
+dist/
+.astro/
+
+# Secrets, such as API keys
+.env
+.env.*
+
+# macOS
+.DS_Store
