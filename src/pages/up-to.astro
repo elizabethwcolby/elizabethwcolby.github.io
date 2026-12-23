@@ -1,19 +1,9 @@
 ---
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-const title = "What I'm Up To";
+import Layout from '../layouts/Layout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <Nav />
-    <h1>{title}</h1>
+<Layout title="What I'm Up To | Elizabeth Colby">
+    <h1>What I'm Up To</h1>
     <h2>Currently Reading</h2>
     <p>Little Women</p>
     <h2>FBOAT (Favorite Books of All Time)</h2>
@@ -22,6 +12,4 @@ const title = "What I'm Up To";
     <p>The 1975, Bruce Springsteen, Lana Del Rey</p>
     <h2>Favorite Shows (Sitcoms Only!)</h2>
     <p>New Girl, Modern Family, Seinfeld, Arrested Development</p>
-    <Footer />
-  </body>
-</html>
+</Layout>

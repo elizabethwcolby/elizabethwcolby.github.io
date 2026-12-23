@@ -1,21 +1,9 @@
 ---
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-const title = 'Elizabeth Colby';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <Nav />
-    <h1>{title}</h1>
+<Layout title="Home | Elizabeth Colby">
+    <h1>Home</h1>
     <p>Website incoming!!!</p>
     <img src="/desk-scene-large.png" alt="Cartoon of Elizabeth sitting at a desk" style="max-width: 100%"/>
-    <Footer />
-  </body>
-</html>
+</Layout>
