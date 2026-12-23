@@ -12,6 +12,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/bacasime-antique": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/libre-caslon-text": "^5.3.1",
     "astro": "^7.5.3"
   }
 }

@@ -2,6 +2,10 @@
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 const { title }= Astro.props;
+import '@fontsource/bacasime-antique/400.css';
+import '@fontsource/libre-caslon-text/400-italic.css';
+import '@fontsource/figtree/400.css';
+import '@fontsource/figtree/600.css';
 ---
 
 <!doctype html>
@@ -16,4 +20,36 @@ const { title }= Astro.props;
         <slot />
     <Footer />
   </body>
+  
+  <style is:global>
+    :root {
+  --cream: #FBF3E2;
+  --navy: #0A1D4B;
+  --blue: #2D548A;
+  --green: #2F5539;
+  --light-green: #4A7450;
+  --berry: #B52B62;
+}
+
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'Figtree', sans-serif;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  font-family: 'Bacasime Antique', serif;
+  color: var(--green);
+  text-align: center;
+}
+
+h2 {
+  font-family: 'Bacasime Antique', serif;
+  color: var(--berry);
+}
+
+  </style>
 </html>
