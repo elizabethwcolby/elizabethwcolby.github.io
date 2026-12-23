@@ -1,7 +1,11 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
 <nav>
   <ul>
-    <li><a href="/">Home</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/up-to">What I'm Up To</a></li>
+    <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+    <a href="/about" aria-current={path === '/about' ? 'page' : undefined}>About Me</a>
+    <a href="/up-to" aria-current={path === '/up-to' ? 'page' : undefined}>What I'm Up To</a>
   </ul>
 </nav>

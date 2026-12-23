@@ -31,6 +31,7 @@ import '@fontsource/figtree/600.css';
   --berry: #B52B62;
 }
 
+/* colors and background and focal fonts */
 body {
   background: var(--cream);
   color: var(--navy);
@@ -51,5 +52,57 @@ h2 {
   color: var(--berry);
 }
 
+.caption {
+  font-family: 'Libre Caslon Text', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--light-green);
+  text-align: center;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 24px 0;
+}
+
+/* adding navbar buttons! */
+nav ul {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  list-style: none;
+}
+
+nav a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  border-bottom: 3px solid var(--berry);
+  padding-bottom: 4px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 2px solid var(--green);
+  border-radius: 30px;
+  background: var(--green);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.button.outline {
+  background: var(--cream);
+  color: var(--green);
+}
   </style>
 </html>
