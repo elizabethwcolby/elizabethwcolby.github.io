@@ -90,6 +90,19 @@ nav a[aria-current="page"] {
   padding-bottom: 4px;
 }
 
+footer ul {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+}
+
+footer a {
+  color: var(--green);
+}
+
 .button {
   display: inline-block;
   padding: 12px 26px;
@@ -104,5 +117,24 @@ nav a[aria-current="page"] {
   background: var(--cream);
   color: var(--green);
 }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* home page cards for hobbies */
+.card {
+  border: 3px solid;
+  border-radius: 14px;
+  background: #FFFAF0;
+  padding: 0 22px 6px;
+  
+}
+
+.card.blue { border-color: #8FB5DD; }
+.card.pink { border-color: #EE97B5; }
+.card.sage { border-color: #94AF82; }
   </style>
 </html>
