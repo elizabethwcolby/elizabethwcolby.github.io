@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getBooks } from '../data/goodreads.js';
+const reading = await getBooks('currently-reading');
 ---
 
 <Layout title="What I'm Up To | Elizabeth Colby">
@@ -7,7 +9,11 @@ import Layout from '../layouts/Layout.astro';
     <div class="cards">
         <div class="card blue">
             <h2>Currently Reading</h2>
-            <p>Little Women</p>
+            <p>
+                {reading.length > 0
+                ? reading.map((book) => <p>{book.title} by {book.author}</p>)
+                : <p>Little Women</p>}
+            </p>
         </div>
         <div class="card pink">
             <h2>FBOAT (Favorite Books of All Time)</h2>
