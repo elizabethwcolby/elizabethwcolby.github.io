@@ -2,10 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import { getBooks } from '../data/goodreads.js';
 import { getTop } from '../data/spotify.js';
+import {getFilms } from '../data/letterboxd.js';
 const reading = await getBooks('currently-reading');
 const favorites = await getBooks('all-time-favorites');
 const artists = await getTop('artists');
 const songs = await getTop('tracks');
+const films = await getFilms();
 ---
 
 <Layout title="What I'm Up To | Elizabeth Colby">
@@ -18,16 +20,23 @@ const songs = await getTop('tracks');
                 : <p>Little Women</p>}
         </div>
         <div class="card pink">
-            <h2>FBOAT (Favorite Books of All Time)</h2>
-            {favorites.length > 0
-                ? <ul>{favorites.map((book) => <li>{book.title}</li>)}</ul>
-                : <p>The Picture of Dorian Gray, The Chosen, Frankenstein, The Power and the Glory</p>}
-        </div>
-        <div class="card sage">
             <h2>Current Favorite Artists</h2>
             {artists.length > 0
                 ? <ul>{artists.map((a) => <li><a href={a.url}>{a.name}</a></li>)}</ul>
                 : <p>The 1975, Bruce Springsteen, Lana Del Rey</p>}
+        </div>
+        <div class="card sage">
+            <h2>Recently Watched (from Letterboxd)</h2>
+            {films.length > 0
+                ? <ul>{films.map((film) => <li><a href={film.url}>{film.title}</a> ({film.year}) {film.rating}</li>)}</ul>
+                : <p>Check back soon!</p>}
+        </div>
+        
+        <div class="card blue">
+            <h2>FBOAT (Favorite Books of All Time)</h2>
+            {favorites.length > 0
+                ? <ul>{favorites.map((book) => <li>{book.title}</li>)}</ul>
+                : <p>The Picture of Dorian Gray, The Chosen, Frankenstein, The Power and the Glory</p>}
         </div>
         <div class="card pink">
             <h2>Current Top Songs (from Spotify)</h2>
@@ -35,7 +44,8 @@ const songs = await getTop('tracks');
                 ? <ul>{songs.map((song) => <li><a href={song.url}>{song.name}</a> by {song.artist}</li>)}</ul>
                 : <p>Check back soon!</p>}
         </div>
-        <div class="card blue">
+        
+        <div class="card sage">
             <h2>Favorite Shows (Sitcoms Only!)</h2>
             <p>New Girl, Modern Family, Seinfeld, Arrested Development</p>
         </div>
