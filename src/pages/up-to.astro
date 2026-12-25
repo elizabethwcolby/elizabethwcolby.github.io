@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getBooks } from '../data/goodreads.js';
 const reading = await getBooks('currently-reading');
+const favorites = await getBooks('all-time-favorites');
 ---
 
 <Layout title="What I'm Up To | Elizabeth Colby">
@@ -17,7 +18,11 @@ const reading = await getBooks('currently-reading');
         </div>
         <div class="card pink">
             <h2>FBOAT (Favorite Books of All Time)</h2>
-            <p>The Picture of Dorian Gray, Frankenstein, The Power and the Glory, The Chosen</p>
+            <p>
+                {favorites.length > 0
+                ? <ul>{favorites.map((book) => <li>{book.title}</li>)}</ul>
+                : <p>your typed titles here</p>}
+            </p>
         </div>
         <div class="card sage">
             <h2>Favorite Artists</h2>
