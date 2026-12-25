@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getBooks } from '../data/goodreads.js';
+import { getTop } from '../data/spotify.js';
 const reading = await getBooks('currently-reading');
 const favorites = await getBooks('all-time-favorites');
+const artists = await getTop('artists');
+const songs = await getTop('tracks');
 ---
 
 <Layout title="What I'm Up To | Elizabeth Colby">
@@ -10,23 +13,27 @@ const favorites = await getBooks('all-time-favorites');
     <div class="cards">
         <div class="card blue">
             <h2>Currently Reading</h2>
-            <p>
-                {reading.length > 0
+            {reading.length > 0
                 ? reading.map((book) => <p>{book.title} by {book.author}</p>)
                 : <p>Little Women</p>}
-            </p>
         </div>
         <div class="card pink">
             <h2>FBOAT (Favorite Books of All Time)</h2>
-            <p>
-                {favorites.length > 0
+            {favorites.length > 0
                 ? <ul>{favorites.map((book) => <li>{book.title}</li>)}</ul>
-                : <p>your typed titles here</p>}
-            </p>
+                : <p>The Picture of Dorian Gray, The Chosen, Frankenstein, The Power and the Glory</p>}
         </div>
         <div class="card sage">
-            <h2>Favorite Artists</h2>
-            <p>The 1975, Bruce Springsteen, Lana Del Rey</p>
+            <h2>Current Favorite Artists</h2>
+            {artists.length > 0
+                ? <ul>{artists.map((a) => <li><a href={a.url}>{a.name}</a></li>)}</ul>
+                : <p>The 1975, Bruce Springsteen, Lana Del Rey</p>}
+        </div>
+        <div class="card pink">
+            <h2>Current Top Songs (from Spotify)</h2>
+            {songs.length > 0
+                ? <ul>{songs.map((song) => <li><a href={song.url}>{song.name}</a> by {song.artist}</li>)}</ul>
+                : <p>Check back soon!</p>}
         </div>
         <div class="card blue">
             <h2>Favorite Shows (Sitcoms Only!)</h2>
