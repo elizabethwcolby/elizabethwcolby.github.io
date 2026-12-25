@@ -1,6 +1,9 @@
 name: Deploy to GitHub Pages
 
 on:
+  #Rebuild each day to get Goodreads changes
+  schedule:
+    - cron: '00 9 * * *'
   # Publish every time a commit lands on main
   push:
     branches: [main]
